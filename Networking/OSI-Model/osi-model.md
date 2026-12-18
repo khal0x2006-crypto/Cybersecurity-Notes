@@ -1,99 +1,147 @@
-What is network ?
-group of device (laptop,mobile,server)
-using specific meduim (cable,router,switch)
-to deliver a specific service (share file , browsing)
 
---
+# Network Fundamentals
 
-what
+## 1. What is a Network?
 
-OSI Model 
-it consits of 7 layer that show us how data are transferd over netwrok => (application,presentation,session,transport,network,data link,physical)
- 
---
+Group of devices (laptop, mobile, server) using a specific medium (cable, router, switch) to deliver a specific service (share file, browsing).
 
-Application Layer
-like (http,ftp)
-in this layer we define which protocol we well use based on what you want t do 
-like you want browsing so well use (HTTP/S => Hyper Text Transfer Protocol/Secure)
-like you want share some file with your frined so well use (FTP => File Transfer Protocol)
+---
 
---
+## 2. OSI Model
 
-Presentaion Layer 
-what happen in this layer :
-1-Data Translation
-2-Data Formatting
-3-Data (de/compression) => To reduce data size and increase transmission speed
-4-Data (de/encryption) => for security 
+It consists of 7 layers that show us how data are transferred over a network:
 
---
+1. Application
+2. Presentation
+3. Session
+4. Transport
+5. Network
+6. Data Link
+7. Physical
 
-Session Layer
-what happen in this layer:
-1-Session esatblishment => to start the seesion 
-2-Session mangment => to keep connection alive
-3-Session Termination => to end connection 
+---
 
---
+## 3. Application Layer
 
-Transport Layer
-what happen in this Layer : 
-1-Data segmanting => We divide the data into smaller parts called segments
-2-Data Sequncing  => give every segment number till we can collect them again with the same sequnce
-3-Data port addressing => give every segment src port from (0-1023) and dst port from (1024-65,535)
+**Protocols:** HTTP, FTP
 
-in this layer we actually use to main protocols for transfer like (TCP,UDP)
+In this layer, we define which protocol we will use based on what you want to do.
 
-TCP => is relible and slow and  we use this in application HTTP and FTP 
-UDP => is unrelible (connectionless) and fast and we  use this in application like video call and online games
+Examples:
 
-Why TCP is relible 
-because 
-1- session establishment 
-SYN + src port that he comes from and dst port that he will send on + window size that means how much he will send in the every request  => from user
-SYN + ACK just server Ackenwoledge on what user send  => from server
-ACK => from user  
+- Browsing → HTTP/S (Hyper Text Transfer Protocol/Secure).
+- Sharing files with your friend → FTP (File Transfer Protocol).
 
-2-session mangement
-what happen here :
-1-Erorr detection/correction
-2-flow control / window size
+---
 
-3- session temination
-4 way handshake
-FIN => from user
-ACK => from server 
-FIN => from server
-ACK => from user
+## 4. Presentation Layer
 
--- 
+**What happens in this layer?**
 
-Network layer
+1. Data Translation.
+2. Data Formatting.
+3. Data (De/Compression) → To reduce data size and increase transmission speed.
+4. Data (De/Encryption) → For security.
 
-Network layer is used for end to end delivery of packet in different network
+---
 
-what happen here :
-1- we add New header to the segment (src ip and dst ip )
-2- segment ain't anymore segment and became packet
-3- ther are routing protocol to Build routing table to choose the best way to the dstination (BGP , OSPF )
+## 5. Session Layer
 
---
+**What happens in this layer?**
 
-Data linke layer
+1. Session Establishment → To start the session.
+2. Session Management → To keep connection alive.
+3. Session Termination → To end connection.
 
-Data link layer is used fo hop to hop deliver in the same network
+---
 
-what happen here :
-we add New header to the packet (src MAC and dst MAC )
-2- packet ain't anymore spacket and became frames
-3- ther are ARP protocol and we use it to know it is Mac for ip address
-4-there are also mac table we use it choose the best way to the next device in the network
+## 6. Transport Layer
 
---
+**What happens in this layer?**
 
-physical layer
+1. **Data Segmenting** → We divide the data into smaller parts called segments.
+2. **Data Sequencing** → Give every segment a number till we can collect them again with the same sequence.
+3. **Port Addressing (Transport Layer)**
 
-Data transferd into a elctric signals in cable 
+Both Source Port and Destination Port can use port numbers from `0–65535`. There is no fixed rule that Source Port must be `0–1023` and Destination Port must be `1024–65,535`.
 
+### Transport Protocols
 
+In this layer, we actually use two main protocols for transfer like (TCP, UDP).
+
+**TCP**
+
+TCP is reliable and slow, and we use this in applications like HTTP and FTP.
+
+**UDP**
+
+UDP is unreliable (connectionless) and fast, and we use this in applications like video calls and online games.
+
+### Why is TCP Reliable?
+
+The Three-Way Handshake is used to establish a connection, not to guarantee reliable data delivery.
+
+TCP Reliability depends on:
+
+- Sequence Numbers
+- Acknowledgments (ACK)
+- Retransmission
+- Checksum
+
+### How TCP Works?
+
+**1. Session Establishment**
+
+- SYN + Source Port that it comes from + Destination Port that it will send on + Window Size that means how much it will send in every request → From user.
+- SYN + ACK → Server acknowledges what the user sent.
+- ACK → From user.
+
+**2. Session Management**
+
+What happens here:
+
+1. **Error Detection & Correction**
+
+   TCP uses Checksum to detect corrupted data and Retransmission to resend lost or corrupted data. It doesn't directly repair corrupted data.
+
+2. **Flow Control / Window Size**
+
+**3. Session Termination**
+
+Four-Way Handshake:
+
+1. FIN → From user.
+2. ACK → From server.
+3. FIN → From server.
+4. ACK → From user.
+
+---
+
+## 7. Network Layer
+
+Network Layer is used for end-to-end delivery of packets in different networks.
+
+**What happens in this layer?**
+
+1. We add a new header to the segment (Source IP and Destination IP).
+2. Segment ain't anymore segment and becomes packet.
+3. There are routing protocols to build routing tables to choose the best way to the destination (BGP, OSPF).
+
+---
+
+## 8. Data Link Layer
+
+Data Link Layer is used for hop-to-hop delivery in the same network.
+
+**What happens in this layer?**
+
+1. We add a new header to the packet (Source MAC and Destination MAC).
+2. Packet ain't anymore packet and becomes frames.
+3. There is ARP protocol, and we use it to know the MAC for an IP address.
+4. There is also a MAC Table; we use it to choose the best way to the next device in the network.
+
+---
+
+## 9. Physical Layer
+
+Data is transferred into electrical signals in a cable.
